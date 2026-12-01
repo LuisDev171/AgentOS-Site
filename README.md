@@ -1,0 +1,20 @@
+# AgentOS | Site de apresentação
+
+Página institucional do **AgentOS**, plataforma SaaS para criar e gerenciar agentes de inteligência artificial em empresas. Apresenta a proposta, as funcionalidades, os provedores de IA, os planos de exemplo e as dúvidas frequentes.
+
+O código da plataforma está em [LuisDev171/AgentOS](https://github.com/LuisDev171/AgentOS).
+
+## Como abrir
+
+Abra o `index.html` no navegador, ou use a extensão **Live Server** do VS Code. É uma página única em HTML, CSS e JavaScript puros, sem build.
+
+## Publicar grátis no GitHub Pages
+
+Em **Settings > Pages**, escolha a branch `main` e a pasta `/ (root)`.
+
+## Aviso
+
+O site descreve a visão do projeto. Recursos e planos citados como planejados dependem da conclusão do desenvolvimento, e os preços são ilustrativos.
+
+---
+Feito por **Luis Dev** · [@luisrlq171](https://instagram.com/luisrlq171)
