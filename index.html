@@ -85,8 +85,32 @@ footer{border-top:1px solid #ffffff15;padding:40px 0}
 footer p{color:#aaa6bc;font-size:11px;margin-top:10px}
 .footer-links{display:flex;gap:20px;flex-wrap:wrap}
 .footer-links a{font-size:12px;color:#aaa6bc}
+
+.demo{background:#0e0d19;border-block:1px solid #ffffff12}
+.demo-box{max-width:860px;margin:auto;border:1px solid #ffffff20;border-radius:18px;background:linear-gradient(145deg,#19162d,#100f1e);box-shadow:0 30px 80px #0009;overflow:hidden}
+.tabs{display:flex;gap:6px;padding:14px 14px 0;overflow-x:auto;border-bottom:1px solid #ffffff12}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:#aaa6bc;font:600 13px Inter,Arial,sans-serif;padding:12px 16px;cursor:pointer}
+.tab[aria-selected=true]{color:#fff;border-bottom-color:#9957ff}
+.tab:focus-visible,.chip:focus-visible,.btn:focus-visible,.form input:focus-visible,.form select:focus-visible{outline:3px solid #c6a8ff;outline-offset:2px}
+.demo-body{padding:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.chip{background:#ffffff0a;border:1px solid #9957ff66;color:#e6dcff;border-radius:30px;padding:11px 16px;font:600 13px Inter,Arial,sans-serif;cursor:pointer;transition:.2s}
+.chip:hover{background:#9957ff30}
+.conv{min-height:260px;background:#ffffff08;border:1px solid #ffffff12;border-radius:12px;padding:20px;font-size:13px;line-height:1.8;color:#ccc9dc;white-space:pre-wrap}
+.conv .vazio{color:#8b86a0}
+.conv .u{margin-bottom:14px}.conv strong{color:#b58bff}
+.conv .cur:after{content:"▍";color:#b58bff;animation:pisca 1s steps(2) infinite}
+@keyframes pisca{50%{opacity:0}}
+.nota{font-size:11px;color:#8b86a0;margin-top:12px;line-height:1.7}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.form{max-width:560px;margin:30px auto 0;display:grid;gap:12px;text-align:left}
+.form label{font-size:12px;color:#c9c5dc;font-weight:600}
+.form input,.form select{display:block;width:100%;margin-top:6px;padding:13px 14px;border-radius:9px;border:1px solid #ffffff30;background:#0b0a13;color:#fff;font:14px Inter,Arial,sans-serif}
+.form .erro{color:#ff9d9d;font-size:12px;min-height:16px}
+@media(prefers-reduced-motion:reduce){.conv .cur:after{animation:none}}
 .reveal{opacity:0;transform:translateY(20px);transition:.7s}
 .reveal.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.reveal{transition:none}.btn{transition:none}}
 @media(max-width:800px){.links{display:none}.grid,.plans{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr}}
 @media(max-width:550px){.grid,.plans,.stats{grid-template-columns:1fr}h1{letter-spacing:-2px}section{padding:75px 0}.preview{padding:15px}}
 </style>
@@ -100,6 +124,7 @@ footer p{color:#aaa6bc;font-size:11px;margin-top:10px}
   <a href="#inicio">Início</a>
   <a href="#sobre">Sobre</a>
   <a href="#funcionalidades">Funcionalidades</a>
+  <a href="#demo">Demonstração</a>
   <a href="#tecnologia">Tecnologia</a>
   <a href="#planos">Planos</a>
   <a href="#faq">FAQ</a>
@@ -206,6 +231,26 @@ footer p{color:#aaa6bc;font-size:11px;margin-top:10px}
 </div>
 </section>
 
+
+<section class="demo" id="demo">
+<div class="container">
+ <div class="section-title reveal">
+  <div class="eyebrow">VEJA NA PRÁTICA</div>
+  <h2>Escolha uma área e peça uma <span class="gradient">tarefa.</span></h2>
+  <p>Uma simulação de como um funcionário IA poderá responder no dia a dia da empresa.</p>
+ </div>
+ <div class="demo-box reveal">
+  <div class="tabs" role="tablist" aria-label="Departamentos" id="tabs"></div>
+  <div class="demo-body">
+   <div class="chips" id="chips" aria-label="Tarefas de exemplo"></div>
+   <div class="conv" id="conv"><span class="vazio">Escolha uma tarefa acima para ver a resposta de exemplo.</span></div>
+   <div class="sr" id="live" aria-live="polite"></div>
+   <p class="nota">Demonstração com respostas de exemplo escritas de antemão. Nenhuma IA real é consultada e nada do que você clica é enviado ou salvo.</p>
+  </div>
+ </div>
+</div>
+</section>
+
 <section id="tecnologia">
 <div class="container">
  <div class="section-title reveal">
@@ -285,6 +330,16 @@ footer p{color:#aaa6bc;font-size:11px;margin-top:10px}
   <h2>Prepare sua empresa para a <span class="gradient">nova era da IA.</span></h2>
   <p>O futuro do trabalho está mudando. Conheça a proposta do AgentOS e acompanhe o desenvolvimento de uma nova geração de funcionários inteligentes.</p>
   <a class="btn" href="https://wa.me/5512992498702?text=Ol%C3%A1%2C%20Luis!%20Vi%20o%20site%20do%20AgentOS%20e%20quero%20acompanhar%20o%20projeto." target="_blank" rel="noopener noreferrer">Falar no WhatsApp ↗</a>
+  <form class="form" id="lista" novalidate>
+   <label>Seu nome<input id="f-n" maxlength="60" autocomplete="name"></label>
+   <label>Empresa (opcional)<input id="f-e" maxlength="60" autocomplete="organization"></label>
+   <label>Área que mais te interessa
+    <select id="f-a"><option>Atendimento</option><option>Comercial</option><option>Administrativo</option><option>Marketing</option><option>Recursos Humanos</option><option>Gestão</option><option>Suporte</option></select>
+   </label>
+   <p class="erro" id="f-erro" role="alert"></p>
+   <button class="btn" type="submit">Entrar na lista de interessados</button>
+   <p class="nota" style="text-align:center">Abre o WhatsApp com a mensagem pronta para você enviar. O site não guarda seus dados.</p>
+  </form>
  </div>
 </div>
 </section>
@@ -294,7 +349,7 @@ footer p{color:#aaa6bc;font-size:11px;margin-top:10px}
 <footer>
 <div class="container footer">
  <div><a class="logo" href="#">Agent<span>OS.</span></a><p>Inteligência artificial para uma nova geração de empresas.</p></div>
- <div class="footer-links"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#funcionalidades">Funcionalidades</a><a href="#tecnologia">Tecnologia</a><a href="#faq">FAQ</a></div>
+ <div class="footer-links"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#funcionalidades">Funcionalidades</a><a href="#demo">Demonstração</a><a href="#tecnologia">Tecnologia</a><a href="#faq">FAQ</a></div>
 </div>
 <div class="container">
  <p style="margin-top:30px">© 2026 AgentOS. Todos os direitos reservados.</p>
@@ -317,6 +372,61 @@ const observer=new IntersectionObserver(entries=>{
 },{threshold:.12});
 
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const DEMO={
+ "Comercial":[
+  ["Montar proposta para um cliente","Proposta comercial (rascunho)\n\n1. Entendimento: o cliente precisa reduzir o tempo gasto com orçamentos.\n2. Solução: assistente que prepara o orçamento a partir de um pedido simples.\n3. Entrega: configuração em 5 dias úteis e 1 treinamento com a equipe.\n4. Investimento: [valor a definir pela empresa].\n5. Próximo passo: reunião de 20 minutos para validar o escopo.\n\nPosso ajustar o tom para algo mais formal?"],
+  ["Organizar contatos da semana","Prioridade para esta semana\n\nAlta: 3 clientes com proposta enviada há mais de 5 dias, para retomar contato.\nMédia: 4 contatos novos, para enviar a apresentação.\nBaixa: 6 clientes antigos, para uma mensagem de reativação.\n\nSugiro começar pelos da prioridade alta, ainda hoje."]
+ ],
+ "Atendimento":[
+  ["Responder reclamação de atraso","Rascunho de resposta\n\nOlá! Sentimos muito pelo atraso na sua entrega. Já verificamos o pedido e a nova previsão é até quinta-feira. Se preferir, podemos cancelar ou trocar sem custo. Obrigado pela paciência e por nos avisar.\n\nObservação: confira a previsão no seu sistema antes de enviar."],
+  ["Resumir as mensagens do dia","Resumo do dia\n\n• Dúvidas sobre prazo de entrega: a maioria.\n• 2 pedidos de troca aguardando resposta.\n• 1 elogio ao atendimento.\n\nSugestão: criar uma resposta pronta para prazo de entrega, que é o assunto mais frequente."]
+ ],
+ "Administrativo":[
+  ["Resumir ata de reunião","Resumo da reunião\n\nDecisões: adiar a compra do equipamento para o próximo mês; manter o horário atual da equipe.\nTarefas: Ana envia o orçamento até sexta; Carlos atualiza a planilha de custos.\nPendências: definir data da próxima reunião.\n\nQuer que eu transforme isso em um e-mail para a equipe?"],
+  ["Ordenar tarefas por prioridade","Ordem sugerida\n\n1. Pagar o fornecedor com vencimento amanhã.\n2. Responder o contador sobre os documentos do mês.\n3. Atualizar o cadastro de clientes.\n4. Organizar os arquivos da pasta compartilhada.\n\nCritério: prazo primeiro, depois impacto no caixa."]
+ ],
+ "Marketing":[
+  ["Ideias de posts para a semana","Ideias de posts\n\nSegunda: bastidores de como o produto é feito.\nQuarta: 3 erros comuns de quem está começando.\nSexta: depoimento de um cliente (com autorização).\nDomingo: pergunta para a audiência responder nos comentários.\n\nPosso escrever as legendas de cada um?"],
+  ["Legenda para um lançamento","Legenda (rascunho)\n\nChegou o que você estava esperando! Conheça nossa novidade, feita para facilitar a sua rotina. Toque no link da bio e veja como funciona.\n\nSugestão de chamada final: \"Me chame no WhatsApp para saber mais\"."]
+ ]
+};
+const REDUZ=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let area="Comercial",timer=null;
+const tabs=document.getElementById('tabs'),chips=document.getElementById('chips'),conv=document.getElementById('conv'),live=document.getElementById('live');
+function pintaTabs(){
+ tabs.innerHTML="";
+ Object.keys(DEMO).forEach(a=>{
+  const b=document.createElement('button');b.type='button';b.className='tab';b.role='tab';b.textContent=a;b.setAttribute('aria-selected',a===area);b.tabIndex=a===area?0:-1;
+  b.addEventListener('click',()=>{area=a;limpa();pintaTabs();pintaChips();});
+  b.addEventListener('keydown',e=>{const k=Object.keys(DEMO),i=k.indexOf(area);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){area=k[(i+(e.key==='ArrowRight'?1:k.length-1))%k.length];limpa();pintaTabs();pintaChips();tabs.querySelector('[aria-selected=true]').focus();}});
+  tabs.appendChild(b);
+ });
+}
+function pintaChips(){
+ chips.innerHTML="";
+ DEMO[area].forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t[0];b.addEventListener('click',()=>responde(i));chips.appendChild(b);});
+}
+function limpa(){clearInterval(timer);conv.innerHTML='<span class="vazio">Escolha uma tarefa acima para ver a resposta de exemplo.</span>';live.textContent="";}
+function responde(i){
+ clearInterval(timer);const t=DEMO[area][i];
+ conv.innerHTML="";
+ const u=document.createElement('div');u.className='u';const su=document.createElement('strong');su.textContent='Você: ';u.append(su,t[0]);
+ const r=document.createElement('div');const sr=document.createElement('strong');sr.textContent='AgentOS: ';const tx=document.createElement('span');r.append(sr,tx);
+ conv.append(u,r);live.textContent="";
+ if(REDUZ){tx.textContent=t[1];live.textContent=t[1];return;}
+ let n=0;tx.className='cur';
+ timer=setInterval(()=>{n+=3;tx.textContent=t[1].slice(0,n);if(n>=t[1].length){clearInterval(timer);tx.className='';live.textContent=t[1];}},18);
+}
+pintaTabs();pintaChips();
+document.getElementById('lista').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=document.getElementById('f-n').value.trim(),emp=document.getElementById('f-e').value.trim(),a=document.getElementById('f-a').value,er=document.getElementById('f-erro');
+ if(n.length<2){er.textContent='Digite seu nome para continuar.';document.getElementById('f-n').focus();return;}
+ er.textContent='';
+ const msg='Olá, Luis! Sou '+n+(emp?', da empresa '+emp:'')+'. Quero entrar na lista de interessados do AgentOS. A área que mais me interessa é '+a+'.';
+ window.open('https://wa.me/5512992498702?text='+encodeURIComponent(msg),'_blank','noopener');
+});
 </script>
 
 </body>
