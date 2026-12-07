@@ -108,6 +108,29 @@ footer p{color:#aaa6bc;font-size:11px;margin-top:10px}
 .form input,.form select{display:block;width:100%;margin-top:6px;padding:13px 14px;border-radius:9px;border:1px solid #ffffff30;background:#0b0a13;color:#fff;font:14px Inter,Arial,sans-serif}
 .form .erro{color:#ff9d9d;font-size:12px;min-height:16px}
 @media(prefers-reduced-motion:reduce){.conv .cur:after{animation:none}}
+
+.mont{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:960px;margin:auto}
+.painel{background:linear-gradient(145deg,#171529,#100f1d);border:1px solid #ffffff15;border-radius:16px;padding:26px}
+.painel h3{font-size:15px;margin:0 0 12px}
+.painel .g{margin-bottom:22px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:#ffffff0a;border:1px solid #ffffff25;color:#d9d4ec;border-radius:30px;padding:10px 15px;font:600 13px Inter,Arial,sans-serif;cursor:pointer}
+.opt[aria-pressed=true]{background:#9957ff35;border-color:#9957ff;color:#fff}
+.opt:focus-visible,.chk input:focus-visible,.rg input:focus-visible,.rg select:focus-visible{outline:3px solid #c6a8ff;outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#d2cee1;margin-bottom:10px;line-height:1.5}
+.chk input{margin-top:3px;accent-color:#9957ff}
+.ficha{border:1px dashed #9957ff88;border-radius:12px;padding:18px;background:#9957ff10}
+.ficha b{display:block;font-size:19px;margin-bottom:4px}
+.ficha small{color:#c6a8ff}
+.ficha pre{white-space:pre-wrap;font:12.5px/1.8 Inter,Arial,sans-serif;color:#ccc9dc;margin:14px 0 0}
+.rg{margin-bottom:20px;font-size:13px;color:#d2cee1}
+.rg label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.rg label output{color:#c6a8ff;font-weight:800}
+.rg input[type=range]{width:100%;accent-color:#9957ff}
+.rg input[type=number]{width:100%;padding:12px;border-radius:9px;border:1px solid #ffffff30;background:#0b0a13;color:#fff;font:14px Inter,Arial,sans-serif}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.res .stat b{font-size:24px}
+@media(max-width:800px){.mont{grid-template-columns:1fr}}
 .reveal{opacity:0;transform:translateY(20px);transition:.7s}
 .reveal.visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.reveal{transition:none}.btn{transition:none}}
@@ -125,6 +148,7 @@ footer p{color:#aaa6bc;font-size:11px;margin-top:10px}
   <a href="#sobre">Sobre</a>
   <a href="#funcionalidades">Funcionalidades</a>
   <a href="#demo">Demonstração</a>
+  <a href="#monte">Monte o seu</a>
   <a href="#tecnologia">Tecnologia</a>
   <a href="#planos">Planos</a>
   <a href="#faq">FAQ</a>
@@ -247,6 +271,53 @@ footer p{color:#aaa6bc;font-size:11px;margin-top:10px}
    <div class="sr" id="live" aria-live="polite"></div>
    <p class="nota">Demonstração com respostas de exemplo escritas de antemão. Nenhuma IA real é consultada e nada do que você clica é enviado ou salvo.</p>
   </div>
+ </div>
+</div>
+</section>
+
+
+<section id="monte">
+<div class="container">
+ <div class="section-title reveal">
+  <div class="eyebrow">MONTE O SEU</div>
+  <h2>Desenhe seu <span class="gradient">funcionário IA.</span></h2>
+  <p>Escolha a área, o jeito de falar e as tarefas. O AgentOS mostra o perfil do assistente que você imaginou.</p>
+ </div>
+ <div class="mont reveal">
+  <div class="painel">
+   <div class="g"><h3>Área</h3><div class="opts" id="o-area"></div></div>
+   <div class="g"><h3>Jeito de falar</h3><div class="opts" id="o-tom"></div></div>
+   <div class="g"><h3>Tarefas</h3><div id="o-tar"></div></div>
+  </div>
+  <div class="painel">
+   <h3>Perfil do assistente</h3>
+   <div class="ficha" id="ficha" aria-live="polite"></div>
+   <p class="erro nota" id="m-erro" role="alert" style="color:#ff9d9d"></p>
+   <button type="button" class="btn" id="m-btn" style="margin-top:12px;width:100%">Quero esse assistente</button>
+   <p class="nota" style="text-align:center">Abre o WhatsApp com a sua escolha. Nada é salvo no site.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="demo" id="economia">
+<div class="container">
+ <div class="section-title reveal">
+  <div class="eyebrow">CALCULE</div>
+  <h2>Quanto tempo a equipe poderia <span class="gradient">liberar?</span></h2>
+  <p>Informe o tempo gasto com tarefas repetitivas e veja uma estimativa do que um assistente poderia assumir.</p>
+ </div>
+ <div class="painel reveal" style="max-width:640px;margin:auto">
+  <form class="rg" onsubmit="return false">
+   <div class="rg"><label for="c-h">Horas por semana em tarefas repetitivas <output id="c-ho"></output></label><input id="c-h" type="range" min="1" max="60" value="10"></div>
+   <div class="rg"><label for="c-p">Parte que a IA poderia assumir <output id="c-po"></output></label><input id="c-p" type="range" min="10" max="70" step="5" value="30"></div>
+   <div class="rg"><label for="c-v">Custo de uma hora de trabalho (R$)</label><input id="c-v" type="number" min="0" max="1000" inputmode="decimal" value="30"></div>
+  </form>
+  <div class="res" aria-live="polite">
+   <div class="stat"><b id="r-h">0 h</b><small>liberadas por mês</small></div>
+   <div class="stat"><b id="r-v">R$ 0</b><small>em tempo de trabalho por mês</small></div>
+  </div>
+  <p class="nota">Estimativa ilustrativa, baseada só nos números que você digitou. O resultado real depende do processo de cada empresa, e o AgentOS ainda está em desenvolvimento. Não é promessa de economia.</p>
  </div>
 </div>
 </section>
@@ -427,6 +498,53 @@ document.getElementById('lista').addEventListener('submit',e=>{
  const msg='Olá, Luis! Sou '+n+(emp?', da empresa '+emp:'')+'. Quero entrar na lista de interessados do AgentOS. A área que mais me interessa é '+a+'.';
  window.open('https://wa.me/5512992498702?text='+encodeURIComponent(msg),'_blank','noopener');
 });
+
+(function(){
+ const AREAS={
+  "Comercial":["Preparar propostas","Organizar contatos de clientes","Escrever mensagens de acompanhamento"],
+  "Atendimento":["Rascunhar respostas a clientes","Resumir as conversas do dia","Separar solicitações por urgência"],
+  "Administrativo":["Resumir reuniões e documentos","Ordenar tarefas por prioridade","Preparar relatórios simples"],
+  "Marketing":["Sugerir ideias de conteúdo","Escrever legendas e textos","Montar um calendário semanal"]
+ };
+ const TONS={"Amigável":"Fala de forma próxima e simpática, como alguém da equipe.","Formal":"Fala de forma educada e objetiva, adequada a clientes corporativos.","Direto":"Responde curto, em tópicos, indo direto ao ponto."};
+ let area="Comercial",tom="Amigável",sel={};
+ const oa=document.getElementById('o-area'),ot=document.getElementById('o-tom'),tar=document.getElementById('o-tar'),fi=document.getElementById('ficha');
+ function opts(el,list,atual,fn){el.innerHTML="";list.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=n;b.setAttribute('aria-pressed',n===atual);b.addEventListener('click',()=>fn(n));el.appendChild(b);});}
+ function marcadas(){return AREAS[area].filter(t=>sel[area+t]);}
+ function pinta(){
+  opts(oa,Object.keys(AREAS),area,n=>{area=n;pinta();});
+  opts(ot,Object.keys(TONS),tom,n=>{tom=n;pinta();});
+  tar.innerHTML="";
+  AREAS[area].forEach((t,i)=>{const l=document.createElement('label');l.className='chk';const c=document.createElement('input');c.type='checkbox';c.checked=!!sel[area+t];c.addEventListener('change',()=>{sel[area+t]=c.checked;ficha();});l.append(c,document.createTextNode(t));tar.appendChild(l);});
+  ficha();
+ }
+ function ficha(){
+  const m=marcadas();fi.innerHTML="";if(m.length)document.getElementById('m-erro').textContent='';
+  const b=document.createElement('b');b.textContent="Assistente "+area;
+  const sm=document.createElement('small');sm.textContent="Jeito de falar: "+tom;
+  const pre=document.createElement('pre');
+  pre.textContent=m.length?"Função: apoiar a equipe de "+area.toLowerCase()+".\n\nVai cuidar de:\n"+m.map(x=>"• "+x).join("\n")+"\n\nEstilo: "+TONS[tom]+"\n\nRegra: entrega rascunhos para uma pessoa revisar antes de qualquer envio.":"Marque ao menos uma tarefa para ver o perfil completo.";
+  fi.append(b,sm,pre);
+ }
+ document.getElementById('m-btn').addEventListener('click',()=>{
+  const m=marcadas(),er=document.getElementById('m-erro');
+  if(!m.length){er.textContent='Marque ao menos uma tarefa para continuar.';return;}
+  er.textContent='';
+  const msg='Olá, Luis! Montei no site do AgentOS um assistente da área '+area+', com jeito '+tom.toLowerCase()+', para: '+m.join('; ')+'. Quero saber mais.';
+  window.open('https://wa.me/5512992498702?text='+encodeURIComponent(msg),'_blank','noopener');
+ });
+ pinta();
+
+ const h=document.getElementById('c-h'),p=document.getElementById('c-p'),v=document.getElementById('c-v');
+ function calc(){
+  const hs=+h.value,pc=+p.value,vl=Math.max(0,Math.min(1000,parseFloat(String(v.value).replace(',','.'))||0));
+  document.getElementById('c-ho').textContent=hs+' h';document.getElementById('c-po').textContent=pc+'%';
+  const lib=hs*4.33*pc/100;
+  document.getElementById('r-h').textContent=(Math.round(lib*10)/10).toLocaleString('pt-BR')+' h';
+  document.getElementById('r-v').textContent='R$ '+Math.round(lib*vl).toLocaleString('pt-BR');
+ }
+ [h,p,v].forEach(e=>e.addEventListener('input',calc));calc();
+})();
 </script>
 
 </body>
